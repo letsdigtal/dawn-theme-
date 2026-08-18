@@ -46,6 +46,12 @@
   }
 }
 
+/* guarantee the type system even if storefront font handles don't resolve */
+:root {
+  --font-body-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  --font-heading-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+}
+
 /* -----------------------------------------------
    Base
 ----------------------------------------------- */
@@ -328,6 +334,14 @@ span.header__active-menu-item {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
+  }
+
+  .lx-hero__media img,
+  .lx-hero__title,
+  .lx-hero__sub {
+    transform: none !important;
+    transition: none !important;
+    opacity: 1 !important;
   }
 
   .lx-waves__inner {

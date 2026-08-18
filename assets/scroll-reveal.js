@@ -40,7 +40,19 @@
     var dots = root.querySelectorAll('[data-slide-dot]');
     if (!slides.length || !dots.length) return;
     function go(i) {
-      slides.forEach(function (s, idx) { s.classList.toggle('is-active', idx === i); });
+      slides.forEach(function (s, idx) {
+        var active = idx === i;
+        s.classList.toggle('is-active', active);
+        s.classList.toggle('hidden', !active);
+        if (active) {
+          s.removeAttribute('hidden');
+          s.style.display = '';
+          s.querySelectorAll('[data-reveal]').forEach(function (el) { el.classList.add('is-visible'); });
+        } else {
+          s.setAttribute('hidden', '');
+          s.style.display = 'none';
+        }
+      });
       dots.forEach(function (d, idx) {
         d.classList.toggle('is-active', idx === i);
         if (idx === i) d.setAttribute('aria-current', 'true');
