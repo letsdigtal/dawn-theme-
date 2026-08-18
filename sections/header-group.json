@@ -8,9 +8,9 @@
         "announcement-bar-0": {
           "type": "announcement",
           "settings": {
-            "text": "Free US shipping on orders over $49",
+            "text": "FREE SHIPPING on all orders over $49 shipped within the US",
             "text_alignment": "center",
-            "color_scheme": "scheme-4",
+            "color_scheme": "scheme-2",
             "link": "shopify://collections/all"
           }
         }
@@ -19,7 +19,7 @@
         "announcement-bar-0"
       ],
       "settings": {
-        "color_scheme": "scheme-4",
+        "color_scheme": "scheme-2",
         "show_line_separator": false,
         "show_social": false,
         "auto_rotate": false,
@@ -32,18 +32,18 @@
       "type": "header",
       "settings": {
         "color_scheme": "scheme-1",
-        "menu_color_scheme": "scheme-1",
+        "menu_color_scheme": "scheme-2",
         "logo_position": "middle-left",
         "menu": "main-menu",
         "menu_type_desktop": "dropdown",
         "sticky_header_type": "always",
-        "show_line_separator": true,
+        "show_line_separator": false,
         "enable_country_selector": false,
         "enable_language_selector": false,
-        "mobile_logo_position": "center",
+        "mobile_logo_position": "left",
         "margin_bottom": 0,
-        "padding_top": 16,
-        "padding_bottom": 16
+        "padding_top": 14,
+        "padding_bottom": 14
       }
     }
   },

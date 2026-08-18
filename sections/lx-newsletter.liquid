@@ -1,0 +1,71 @@
+{{ 'lux.css' | asset_url | stylesheet_tag }}
+
+<section class="lx-news">
+  <div class="lx-page">
+    <h2 class="lx-news__title" data-reveal>
+      {{ section.settings.line_1 }}<br>
+      {{ section.settings.line_2 }}
+    </h2>
+
+    {%- form 'customer', class: 'lx-news__form' -%}
+      {%- if form.posted_successfully? -%}
+        <p class="lx-news__success" role="status">Thank you — you're on the list.</p>
+      {%- else -%}
+        <input type="hidden" name="contact[tags]" value="newsletter">
+        <div class="lx-news__field" data-reveal style="--reveal-delay: 120ms">
+          <label for="lx-news-email-{{ section.id }}">Email</label>
+          <input
+            id="lx-news-email-{{ section.id }}"
+            class="lx-news__input"
+            type="email"
+            name="contact[email]"
+            placeholder="Email"
+            autocomplete="email"
+            autocorrect="off"
+            autocapitalize="off"
+            required
+          >
+        </div>
+        <button type="submit" class="lx-news__submit" data-reveal style="--reveal-delay: 180ms">
+          {{ section.settings.button_label }}
+        </button>
+        {%- if form.errors -%}
+          <p class="lx-news__success" role="alert">Please enter a valid email address.</p>
+        {%- endif -%}
+      {%- endif -%}
+    {%- endform -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Lux newsletter",
+  "tag": "section",
+  "class": "section-lx-news",
+  "settings": [
+    {
+      "type": "text",
+      "id": "line_1",
+      "label": "Line 1",
+      "default": "Stay up on our latest"
+    },
+    {
+      "type": "text",
+      "id": "line_2",
+      "label": "Line 2",
+      "default": "Healthy hair tips, products & more"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Sign Up"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Lux newsletter"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,28 @@
+{% comment %}
+  Renders the reusable decorative wave strip.
+  Accepts: rows (default 4), opacity (optional override)
+{% endcomment %}
+{%- assign wave_rows = rows | default: 4 -%}
+<div class="lx-waves" aria-hidden="true">
+  <div class="lx-waves__inner">
+    <svg viewBox="0 0 2880 {{ wave_rows | times: 26 | plus: 12 }}" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <g stroke="rgba(255,255,255,0.4)" stroke-width="1" fill="none">
+        {%- for i in (1..wave_rows) -%}
+          {%- assign y = 8 | plus: forloop.index0 | times: 26 -%}
+          {%- assign d = 'M-4 ' | append: y -%}
+          {%- for seg in (0..11) -%}
+            {%- assign x1 = seg | times: 240 | plus: 60 -%}
+            {%- assign x2 = seg | times: 240 | plus: 120 -%}
+            {%- assign x3 = seg | times: 240 | plus: 180 -%}
+            {%- assign x4 = seg | times: 240 | plus: 240 -%}
+            {%- assign y_up = y | minus: 7 -%}
+            {%- assign y_dn = y | plus: 7 -%}
+            {%- assign d = d | append: ' C ' | append: x1 | append: ' ' | append: y_up | append: ', ' | append: x2 | append: ' ' | append: y_up | append: ', ' | append: x2 | append: ' ' | append: y -%}
+            {%- assign d = d | append: ' C ' | append: x3 | append: ' ' | append: y_dn | append: ', ' | append: x4 | append: ' ' | append: y_dn | append: ', ' | append: x4 | append: ' ' | append: y -%}
+          {%- endfor -%}
+          <path d="{{ d }}"/>
+        {%- endfor -%}
+      </g>
+    </svg>
+  </div>
+</div>

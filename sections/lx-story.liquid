@@ -1,0 +1,83 @@
+{{ 'lux.css' | asset_url | stylesheet_tag }}
+
+<section class="lx-story">
+  <div class="lx-frame {% if section.settings.image %}has-image{% endif %}" data-reveal="zoom">
+    <div class="lx-frame__media">
+      {%- if section.settings.image -%}
+        {{
+          section.settings.image
+          | image_url: width: 1800
+          | image_tag:
+            loading: 'lazy',
+            widths: '750, 1100, 1400, 1800',
+            sizes: '(min-width: 750px) 92vw, 92vw'
+        }}
+      {%- else -%}
+        <img
+          src="{{ 'story-portrait.jpg' | asset_url }}"
+          alt="Woman with short natural curls resting her hands at her collarbone"
+          width="1200"
+          height="900"
+          loading="lazy"
+        >
+      {%- endif -%}
+    </div>
+
+    <div class="lx-frame__overlay">
+      <p class="lx-eyebrow" data-reveal>{{ section.settings.eyebrow }}</p>
+
+      <div class="lx-frame__copy">
+        {%- if section.settings.copy != blank -%}
+          <p class="lx-micro lx-micro--white" data-reveal style="--reveal-delay: 120ms">{{ section.settings.copy }}</p>
+        {%- endif -%}
+      </div>
+
+      <div data-reveal style="--reveal-delay: 200ms">
+        {%- render 'lx-circle-cta', label: section.settings.cta_label, url: section.settings.cta_link, small: true -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Lux story",
+  "tag": "section",
+  "class": "section-lx-story",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Portrait image"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "What Drives Us"
+    },
+    {
+      "type": "textarea",
+      "id": "copy",
+      "label": "Overlay copy",
+      "default": "Years of watching curls fight heavy, one-size-fits-all formulas convinced us there was a kinder way — simple, considered care chosen for your scalp first."
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Circle CTA label",
+      "default": "Learn<br>More"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "Circle CTA link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Lux story"
+    }
+  ]
+}
+{% endschema %}

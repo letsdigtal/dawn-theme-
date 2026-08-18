@@ -1,0 +1,86 @@
+{{ 'lux.css' | asset_url | stylesheet_tag }}
+
+<footer class="lx-footer" role="contentinfo">
+  <div class="lx-footer__social">
+    <a href="{{ settings.social_facebook_link | default: '#' }}" aria-label="Facebook" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-8h2.7l.4-3.2h-3.1V7.7c0-.9.3-1.6 1.6-1.6h1.6V3.2c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1v2.6H7.5V13h2.8v8h3.2Z"/></svg>
+    </a>
+    <a href="{{ settings.social_twitter_link | default: '#' }}" aria-label="Twitter" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 3h3l-6.7 7.7L22 21h-6.2l-4.8-6.4L5.4 21h-3l7.2-8.2L2 3h6.3l4.4 5.9L17.8 3Zm-1.1 16.2h1.7L6.9 4.7H5.1l11.6 14.5Z"/></svg>
+    </a>
+    <a href="{{ settings.social_instagram_link | default: '#' }}" aria-label="Instagram" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.4c2.5 0 2.8 0 3.8.1 2.6.1 3.8 1.3 3.9 3.9 0 1 .1 1.3.1 3.6s0 2.6-.1 3.6c-.1 2.6-1.3 3.8-3.9 3.9-1 .1-1.3.1-3.8.1s-2.8 0-3.8-.1c-2.6-.1-3.8-1.3-3.9-3.9-.1-1-.1-1.3-.1-3.6s0-2.6.1-3.6c.1-2.6 1.3-3.8 3.9-3.9 1-.1 1.3-.1 3.8-.1ZM12 6c-3.3 0-3.7 0-5 .1-1.6.1-2.4.8-2.5 2.5 0 1.3-.1 1.7-.1 5s0 3.7.1 5c.1 1.6.9 2.4 2.5 2.5 1.3.1 1.7.1 5 .1s3.7 0 5-.1c1.6-.1 2.4-.9 2.5-2.5.1-1.3.1-1.7.1-5s0-3.7-.1-5c-.1-1.6-.9-2.4-2.5-2.5-1.3-.1-1.7-.1-5-.1Zm0 2.2a6.2 6.2 0 1 1 0 12.4 6.2 6.2 0 0 1 0-12.4ZM12 14.4A2.4 2.4 0 1 0 12 9.6a2.4 2.4 0 0 0 0 4.8Zm6.4-6.5a1.44 1.44 0 1 1-2.88 0 1.44 1.44 0 0 1 2.88 0Z"/></svg>
+    </a>
+    <a href="{{ settings.social_pinterest_link | default: '#' }}" aria-label="Pinterest" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.6 19.3c-.1-.8-.2-2 0-2.9l1.2-5s-.3-.6-.3-1.5c0-1.4.8-2.5 1.9-2.5.9 0 1.3.7 1.3 1.5 0 .9-.6 2.2-.9 3.4-.2 1 .5 1.9 1.5 1.9 1.9 0 3.3-2 3.3-4.8 0-2.5-1.8-4.3-4.4-4.3a4.6 4.6 0 0 0-4.8 4.6c0 .9.3 1.9.8 2.4.1.1.1.2.1.3l-.3 1.2c0 .2-.2.2-.4.1-1.3-.6-2-2.4-2-4 0-3.2 2.3-6.2 6.7-6.2 3.5 0 6.3 2.5 6.3 5.9 0 3.5-2.2 6.3-5.3 6.3-1 0-2-.5-2.4-1.2l-.6 2.4c-.2.9-.8 2-1.2 2.6A10 10 0 1 0 12 2Z"/></svg>
+    </a>
+  </div>
+
+  <nav class="lx-footer__nav" aria-label="Footer">
+    <a href="{{ section.settings.faq_link | default: '/pages/faq' }}">FAQ</a>
+    <a href="{{ section.settings.contact_link | default: '/pages/contact' }}">Contact</a>
+  </nav>
+
+  <p class="lx-footer__legal">
+    &copy; {{ 'now' | date: '%Y' }} {{ shop.name }}
+    <span>·</span>
+    <a href="{{ shop.privacy_policy.url | default: '/policies/privacy-policy' }}">Privacy Policy</a>
+    <span>·</span>
+    <a href="{{ shop.terms_of_service.url | default: '/policies/terms-of-service' }}">Terms</a>
+    <span>·</span>
+    <a href="/pages/accessibility">Accessibility</a>
+  </p>
+</footer>
+
+{%- if section.settings.sample_label != blank -%}
+  <a
+    class="lx-sample"
+    href="{{ section.settings.sample_link | default: routes.all_products_collection_url }}"
+    aria-label="{{ section.settings.sample_label }}"
+  >
+    <svg viewBox="0 0 18 24" aria-hidden="true" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 .9c2.7 3.6 6 7.7 6 11.2a6 6 0 0 1-12 0C3 8.6 6.3 4.5 9 .9Z"/>
+      <path d="M6.4 13.6a2.7 2.7 0 0 0 2.4 2.9"/>
+    </svg>
+    <span>{{ section.settings.sample_label }}</span>
+  </a>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Lux footer",
+  "tag": "section",
+  "class": "section-lx-footer",
+  "enabled_on": {
+    "groups": ["footer"]
+  },
+  "settings": [
+    {
+      "type": "url",
+      "id": "faq_link",
+      "label": "FAQ link"
+    },
+    {
+      "type": "url",
+      "id": "contact_link",
+      "label": "Contact link"
+    },
+    {
+      "type": "text",
+      "id": "sample_label",
+      "label": "Fixed sample label",
+      "default": "Try a $2 sample"
+    },
+    {
+      "type": "url",
+      "id": "sample_link",
+      "label": "Sample link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Lux footer"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,69 @@
+{{ 'lux.css' | asset_url | stylesheet_tag }}
+
+<section class="lx-testimonial">
+  <blockquote class="lx-display lx-testimonial__quote" data-reveal>
+    <em>
+      &ldquo;{{ section.settings.quote_line_1 }}<br>
+      {{ section.settings.quote_line_2 }}&rdquo;
+    </em>
+  </blockquote>
+
+  <div class="lx-testimonial__figure lx-float" data-reveal style="--reveal-delay: 150ms">
+    {%- if section.settings.image -%}
+      {{
+        section.settings.image
+        | image_url: width: 900
+        | image_tag: loading: 'lazy', widths: '420, 640, 900'
+      }}
+    {%- else -%}
+      <img
+        src="{{ 'red-dress.jpg' | asset_url }}"
+        alt="Woman in a red dress dancing"
+        width="680"
+        height="910"
+        loading="lazy"
+      >
+    {%- endif -%}
+    <cite class="lx-testimonial__cite">{{ section.settings.attribution }}</cite>
+  </div>
+
+  {% render 'lx-waves', rows: 4 %}
+</section>
+
+{% schema %}
+{
+  "name": "Lux testimonial",
+  "tag": "section",
+  "class": "section-lx-testimonial",
+  "settings": [
+    {
+      "type": "text",
+      "id": "quote_line_1",
+      "label": "Quote line 1",
+      "default": "My curls finally feel like"
+    },
+    {
+      "type": "text",
+      "id": "quote_line_2",
+      "label": "Quote line 2",
+      "default": "mine again."
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Cutout portrait"
+    },
+    {
+      "type": "text",
+      "id": "attribution",
+      "label": "Attribution",
+      "default": "— A happy customer"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Lux testimonial"
+    }
+  ]
+}
+{% endschema %}

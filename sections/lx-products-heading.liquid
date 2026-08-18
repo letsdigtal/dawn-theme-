@@ -1,0 +1,26 @@
+{{ 'lux.css' | asset_url | stylesheet_tag }}
+
+<section class="lx-products">
+  <h2 class="lx-display lx-products__title" data-reveal>{{ section.settings.heading }}</h2>
+</section>
+
+{% schema %}
+{
+  "name": "Our products heading",
+  "tag": "section",
+  "class": "section-lx-products",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Our Products"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Our products heading"
+    }
+  ]
+}
+{% endschema %}

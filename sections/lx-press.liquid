@@ -1,0 +1,100 @@
+{{ 'lux.css' | asset_url | stylesheet_tag }}
+
+<section class="lx-press">
+  <div class="lx-page">
+    <p class="lx-eyebrow lx-eyebrow--ink" data-reveal>{{ section.settings.label }}</p>
+
+    {%- if section.settings.quote != blank -%}
+      <p class="lx-press__quote" data-reveal style="--reveal-delay: 100ms">&ldquo;{{ section.settings.quote }}&rdquo;</p>
+    {%- endif -%}
+
+    {%- if section.settings.link_label != blank -%}
+      <span data-reveal style="--reveal-delay: 180ms; display:block">
+        <a class="lx-press__link" href="{{ section.settings.link | default: '#' }}">{{ section.settings.link_label }}</a>
+      </span>
+    {%- endif -%}
+
+    <div class="lx-press__row" data-reveal style="--reveal-delay: 240ms">
+      <button type="button" class="lx-press__arrow" aria-label="Previous publications" data-press-prev>
+        <svg viewBox="0 0 24 24" fill="none"><path d="M15 5l-7 7 7 7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      {%- for block in section.blocks -%}
+        <span class="lx-press__logo{% if block.settings.serif %} lx-press__logo--serif{% endif %}" {{ block.shopify_attributes }}>
+          {{ block.settings.name }}
+        </span>
+      {%- endfor -%}
+      <button type="button" class="lx-press__arrow" aria-label="Next publications" data-press-next>
+        <svg viewBox="0 0 24 24" fill="none"><path d="M9 5l7 7-7 7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<script>
+  (function () {
+    var row = document.querySelector('#shopify-section-{{ section.id }} .lx-press__row');
+    if (!row) return;
+    var step = 260;
+    document.querySelector('#shopify-section-{{ section.id }} [data-press-prev]').addEventListener('click', function () {
+      row.scrollBy({ left: -step, behavior: 'smooth' });
+    });
+    document.querySelector('#shopify-section-{{ section.id }} [data-press-next]').addEventListener('click', function () {
+      row.scrollBy({ left: step, behavior: 'smooth' });
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Lux press",
+  "tag": "section",
+  "class": "section-lx-press",
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Label",
+      "default": "In the Press"
+    },
+    {
+      "type": "textarea",
+      "id": "quote",
+      "label": "Quote",
+      "default": "…a quiet favorite for anyone who wants scalp care without the noise."
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "Article link label",
+      "default": "Read Full Article"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Article link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "logo",
+      "name": "Publication",
+      "settings": [
+        { "type": "text", "id": "name", "label": "Name" },
+        { "type": "checkbox", "id": "serif", "label": "Use serif style", "default": false }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Lux press",
+      "blocks": [
+        { "type": "logo", "settings": { "name": "Glow", "serif": true } },
+        { "type": "logo", "settings": { "name": "Curl report", "serif": false } },
+        { "type": "logo", "settings": { "name": "The texture", "serif": true } },
+        { "type": "logo", "settings": { "name": "Beauty daily", "serif": false } },
+        { "type": "logo", "settings": { "name": "Soft journal", "serif": true } }
+      ]
+    }
+  ]
+}
+{% endschema %}

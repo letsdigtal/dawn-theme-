@@ -1,8 +1,18 @@
-/* Scroll reveal + lightweight sliders for the brand sections. */
+/* Lux motion system — boot intro, once-only reveals, hero parallax, custom cursor. */
 (function () {
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---------- Reveal on scroll ---------- */
+  /* ---------- Boot: fade header, settle hero image, lift hero text ---------- */
+  function boot() {
+    document.body.classList.add('lx-booted');
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
+  }
+
+  /* ---------- Reveal on scroll (once only) ---------- */
   function initReveals(scope) {
     var els = (scope || document).querySelectorAll('[data-reveal]:not(.is-visible)');
     if (!els.length) return;
@@ -19,72 +29,98 @@
           }
         });
       },
-      { threshold: 0.12, rootMargin: '0px 0px -8% 0px' }
+      { threshold: 0.14, rootMargin: '0px 0px -6% 0px' }
     );
     els.forEach(function (el) { io.observe(el); });
   }
 
-  /* ---------- Generic fade slider ---------- */
-  function initSlider(root) {
-    var track = root.querySelector('[data-slider-track]');
-    if (!track) return;
-    var slides = track.children;
-    var dots = root.querySelectorAll('[data-slider-dot]');
-    var prev = root.querySelector('[data-slider-prev]');
-    var next = root.querySelector('[data-slider-next]');
-    var index = 0;
-    var timer = null;
-    var autoMs = parseInt(root.getAttribute('data-slider-auto') || '0', 10);
-
-    function go(i, user) {
-      index = ((i % slides.length) + slides.length) % slides.length;
-      track.style.transform = 'translateX(-' + index * 100 + '%)';
-      dots.forEach(function (d) {
-        d.classList.toggle('is-active', parseInt(d.getAttribute('data-slider-dot'), 10) === index);
-        if (d.hasAttribute('aria-current')) d.removeAttribute('aria-current');
+  /* ---------- Numbered pagination / slide swap ---------- */
+  function initPaginated(root) {
+    var slides = root.querySelectorAll('[data-slide]');
+    var dots = root.querySelectorAll('[data-slide-dot]');
+    if (!slides.length || !dots.length) return;
+    function go(i) {
+      slides.forEach(function (s, idx) { s.classList.toggle('is-active', idx === i); });
+      dots.forEach(function (d, idx) {
+        d.classList.toggle('is-active', idx === i);
+        if (idx === i) d.setAttribute('aria-current', 'true');
+        else d.removeAttribute('aria-current');
       });
-      if (dots[index]) dots[index].setAttribute('aria-current', 'true');
-      if (user) restart();
     }
-
-    function restart() {
-      if (!autoMs) return;
-      clearInterval(timer);
-      timer = setInterval(function () { go(index + 1, false); }, autoMs);
-    }
-
-    if (prev) prev.addEventListener('click', function () { go(index - 1, true); });
-    if (next) next.addEventListener('click', function () { go(index + 1, true); });
-    dots.forEach(function (d) {
-      d.addEventListener('click', function () {
-        go(parseInt(d.getAttribute('data-slider-dot'), 10), true);
-      });
+    dots.forEach(function (d, idx) {
+      d.addEventListener('click', function () { go(idx); });
     });
+  }
 
-    /* Touch swipe */
-    var startX = null;
-    track.addEventListener('touchstart', function (e) { startX = e.touches[0].clientX; }, { passive: true });
-    track.addEventListener('touchend', function (e) {
-      if (startX === null) return;
-      var dx = e.changedTouches[0].clientX - startX;
-      if (Math.abs(dx) > 40) go(index + (dx < 0 ? 1 : -1), true);
-      startX = null;
-    }, { passive: true });
+  /* ---------- Hero parallax (transform only, rAF) ---------- */
+  function initParallax() {
+    if (reduced) return;
+    var target = document.querySelector('[data-parallax]');
+    if (!target) return;
+    var ticking = false;
+    function update() {
+      ticking = false;
+      var y = window.scrollY || 0;
+      if (y < window.innerHeight * 1.4) {
+        target.style.transform = 'translateX(-50%) translateY(' + (y * 0.055).toFixed(1) + 'px)';
+      }
+    }
+    window.addEventListener(
+      'scroll',
+      function () {
+        if (!ticking) {
+          ticking = true;
+          window.requestAnimationFrame(update);
+        }
+      },
+      { passive: true }
+    );
+  }
 
-    restart();
+  /* ---------- Custom cursor (desktop, fine pointer) ---------- */
+  function initCursor() {
+    if (reduced) return;
+    if (!window.matchMedia('(pointer: fine) and (min-width: 1024px)').matches) return;
+    var dot = document.createElement('div');
+    dot.className = 'lx-cursor';
+    document.body.appendChild(dot);
+    var raf = null;
+    document.addEventListener(
+      'mousemove',
+      function (e) {
+        dot.classList.add('is-on');
+        if (raf) return;
+        raf = window.requestAnimationFrame(function () {
+          dot.style.transform = 'translate3d(' + e.clientX + 'px,' + e.clientY + 'px,0)';
+          raf = null;
+        });
+      },
+      { passive: true }
+    );
+    document.addEventListener('mouseover', function (e) {
+      if (e.target.closest('a, button, input, summary')) dot.classList.add('is-active');
+      else dot.classList.remove('is-active');
+    });
+    document.addEventListener('mouseleave', function () {
+      dot.classList.remove('is-on');
+    });
   }
 
   function init(scope) {
     initReveals(scope);
-    (scope || document).querySelectorAll('[data-slider]').forEach(function (root) {
-      if (root.dataset.sliderInit) return;
-      root.dataset.sliderInit = 'true';
-      initSlider(root);
+    (scope || document).querySelectorAll('[data-paginated]').forEach(function (root) {
+      if (root.dataset.paginatedInit) return;
+      root.dataset.paginatedInit = 'true';
+      initPaginated(root);
     });
   }
 
-  document.addEventListener('DOMContentLoaded', function () { init(document); });
-
-  /* Shopify theme editor / section reloads */
-  document.addEventListener('shopify:section:load', function (e) { init(e.target); });
+  document.addEventListener('DOMContentLoaded', function () {
+    init(document);
+    initParallax();
+    initCursor();
+  });
+  document.addEventListener('shopify:section:load', function (e) {
+    init(e.target);
+  });
 })();

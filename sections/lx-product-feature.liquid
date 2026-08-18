@@ -1,0 +1,148 @@
+{{ 'lux.css' | asset_url | stylesheet_tag }}
+
+<section class="lx-feature" data-paginated>
+  <div class="lx-hero__cta" data-reveal>
+    {%- assign first_block = section.blocks.first -%}
+    {%- assign cta_link = section.settings.cta_link -%}
+    {%- if cta_link == blank and first_block.product != blank -%}
+      {%- assign cta_link = first_block.product.url -%}
+    {%- endif -%}
+    {%- render 'lx-circle-cta', label: section.settings.cta_label, url: cta_link -%}
+  </div>
+
+  {%- for block in section.blocks -%}
+    {%- liquid
+      assign feature_image = block.settings.image
+      if block.settings.product != blank and feature_image == blank
+        assign feature_image = block.settings.product.featured_image
+      endif
+      assign feature_link = block.settings.link
+      if feature_link == blank and block.settings.product != blank
+        assign feature_link = block.settings.product.url
+      endif
+    -%}
+    <div
+      class="lx-feature__slide{% unless forloop.first %} hidden{% endunless %}{% if forloop.first %} is-active{% endif %}"
+      data-slide
+      {% unless forloop.first %}hidden{% endunless %}
+      {{ block.shopify_attributes }}
+    >
+      <div class="lx-feature__bottle" data-reveal="zoom">
+        {%- if feature_image -%}
+          {{
+            feature_image
+            | image_url: width: 700
+            | image_tag: loading: 'lazy', widths: '300, 480, 700'
+          }}
+        {%- elsif block.settings.asset_name != blank -%}
+          <img
+            src="{{ block.settings.asset_name | asset_url }}"
+            alt="{{ block.settings.title_line_1 | escape }} {{ block.settings.title_line_2 | escape }}"
+            width="580"
+            height="870"
+            loading="lazy"
+          >
+        {%- endif -%}
+      </div>
+
+      <h2 class="lx-display lx-feature__title" data-reveal>
+        {%- if feature_link -%}
+          <a href="{{ feature_link }}" style="color:inherit;text-decoration:none">
+        {%- endif -%}
+        {{ block.settings.title_line_1 }}<br>
+        {{ block.settings.title_line_2 }}
+        {%- if feature_link -%}
+          </a>
+        {%- endif -%}
+      </h2>
+
+      <p class="lx-micro lx-feature__copy" data-reveal style="--reveal-delay: 120ms">
+        {{ block.settings.copy }}
+      </p>
+    </div>
+  {%- endfor -%}
+
+  <div class="lx-feature__dots" role="tablist" aria-label="Featured products">
+    {%- for block in section.blocks -%}
+      <button
+        type="button"
+        data-slide-dot
+        class="{% if forloop.first %}is-active{% endif %}"
+        aria-label="Feature {{ forloop.index }}"
+      >
+        {{ forloop.index }}
+      </button>
+    {%- endfor -%}
+  </div>
+
+  {% render 'lx-waves', rows: 4 %}
+</section>
+
+<style>
+  .lx-feature .lx-feature__dots { padding-bottom: clamp(26px, 6vw, 40px); }
+  #shopify-section-{{ section.id }} .hidden { display: none; }
+</style>
+
+{% schema %}
+{
+  "name": "Lux product feature",
+  "tag": "section",
+  "class": "section-lx-feature",
+  "max_blocks": 4,
+  "settings": [
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Circle CTA label",
+      "default": "Shop<br>Now"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "Circle CTA link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Product",
+      "settings": [
+        { "type": "product", "id": "product", "label": "Product (optional)" },
+        { "type": "image_picker", "id": "image", "label": "Bottle image override" },
+        { "type": "text", "id": "asset_name", "label": "Fallback asset filename", "default": "shampoo-tall.jpg" },
+        { "type": "text", "id": "title_line_1", "label": "Title line 1", "default": "Moisturizing" },
+        { "type": "text", "id": "title_line_2", "label": "Title line 2", "default": "Shampoo" },
+        { "type": "textarea", "id": "copy", "label": "Description" },
+        { "type": "url", "id": "link", "label": "Title link" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Lux product feature",
+      "blocks": [
+        {
+          "type": "item",
+          "settings": {
+            "copy": "A gentle, sulfate-free cleanse that lifts buildup without stripping — leaving the scalp calm and curls soft, fresh, and ready for moisture."
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "title_line_2": "Conditioner",
+            "copy": "Silky slip for tangles and coils. Lightweight moisture melts through strands for softness that lasts well past wash day."
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "title_line_2": "Lotion",
+            "copy": "A leave-on scalp lotion that settles skin between wash days — quiet comfort, never greasy."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,56 +1,47 @@
-# Rooted — Scalp-Care Shopify Theme (Dawn 16 based)
+# Sage Editorial — Luxury Skincare/Haircare Shopify Theme (Dawn 16 based)
 
-A production-ready Shopify theme built on [Shopify Dawn 16.0.0](https://github.com/Shopify/dawn), redesigned as a premium scalp-care / textured-hair storefront with:
+A production-ready Shopify theme built on [Shopify Dawn 16.0.0](https://github.com/Shopify/dawn),
+rebuilt into a minimal, editorial, sage-green luxury skincare landing experience.
 
-- **Full-bleed hero** with soft scrim, eyebrow, headline, CTA and trust badges
-- **3-step product routine slider** with numbered dot navigation and swipe support
-- **Story section** with an image + floating customer-quote card
-- **Science section** with animated stats row
-- **Press quotes slider + outlet marquee**
-- **"What's Inside" ingredient cards** on the product page
-- Scroll-reveal animations, tasteful hover states, pill buttons, teal/aqua brand palette
-- Fully responsive across mobile, tablet, and desktop
+## Homepage experience (section order)
 
-## Structure
+1. Ultra-thin dark-sage announcement bar (`scheme-2`)
+2. Transparent integrated header — serif wordmark, tiny uppercase nav, hover underlines
+3. Hero — product composition, overlapping serif headline, quiet boot intro (scale 1.04 → 1, lifted text)
+4. First product feature — thin circular **SHOP NOW** CTA, tall bottle, serif title, `1 2 3` pagination, SVG wave strip
+5. Story — bordered portrait frame, pale overlay, micro uppercase eyebrow, circular **LEARN MORE**
+6. Testimonial — oversized italic serif quote, cutout portrait, floating motion, waves
+7. Formulated — top-down ingredient frame, bold call-out sentence, **TRY A $2 SAMPLE** micro link + circle CTA
+8. In the Press — serif quote, animated link, low-opacity publication row with side arrows
+9. Newsletter — two-line uppercase headline, underline email field, SIGN UP underline hover
+10. Ghost serif **Our Products** heading before footer
+11. Footer — muted social icons (hover lift), FAQ / CONTACT, tiny legal row
+12. Fixed bottom-left droplet mark — **Try a $2 sample**
+
+## Files
 
 | Path | Purpose |
 |---|---|
-| `sections/home-hero.liquid` | Homepage hero |
-| `sections/product-routine.liquid` | Numbered 3-product showcase |
-| `sections/story-quote.liquid` | Story + quote card split |
-| `sections/science-split.liquid` | Science + stats split |
-| `sections/press-marquee.liquid` | Press quotes + logo marquee |
-| `sections/product-inside.liquid` | Ingredient cards (product page) |
-| `assets/brand.css` | Brand design system layer |
-| `assets/scroll-reveal.js` | Reveal animations + sliders |
-| `templates/index.json` | Homepage composition |
-| `templates/product.json` | Product page composition |
-| `preview/` | Static HTML preview (not part of the theme — excluded from upload via `.shopifyignore`) |
+| `assets/lux.css` | Whole design system (sage palette, CTAs, waves, reveals, footer) |
+| `assets/scroll-reveal.js` | Boot intro, once-only IO reveals, hero parallax, cursor |
+| `sections/lx-*.liquid` | Hero, product feature, story, testimonial, formulated, press, newsletter, products heading, footer |
+| `snippets/lx-waves.liquid` | Reusable SVG wave strip |
+| `snippets/lx-circle-cta.liquid` | Reusable thin circular CTA |
+| `templates/index.json` / `templates/product.json` | Compositions |
+| `preview/` | Static preview (`/preview/index.html`) — Git only, excluded from upload |
 
-All photography/renders in `assets/` are original, AI-generated placeholders — swap them for your
-own product photography in the theme editor (each custom section has image pickers).
+All photography is original AI-generated placeholder imagery in `assets/` on the sampled sage background —
+swap in your own photography via each section's image pickers in the theme editor.
 
-## Upload to your Shopify store
+Typography: Cormorant Garamond (serif display) + Inter (sans) loaded in `layout/theme.liquid`.
 
-**Option A — Shopify CLI (recommended):**
+## Upload
 
-```bash
-npm i -g @shopify/cli@latest
-shopify theme push --store your-store.myshopify.com
-```
+- Shopify CLI: `shopify theme push --store your-store.myshopify.com`
+- Or ZIP the repo contents → *Online Store → Themes → Add theme → Upload zip*.
 
-**Option B — ZIP upload:** Shopify Admin → Online Store → Themes → *Add theme → Upload zip file*.
-ZIP the contents of this repo (`layout/`, `templates/`, `sections/`, `snippets/`, `assets/`,
-`config/`, `locales/`) and upload.
+Fonts/colors then live in *Theme settings* (`settings_data.json` ships the sage palette as `scheme-1..5`).
 
-## After upload
-
-1. **Customize → Theme settings**: brand wordmark (header logo), social links, favicon.
-2. Replace the placeholder copy/products in each homepage section; point the routine steps at
-   your real products (each *Product step* block has a product picker).
-3. Update the press section quotes/outlets and the ingredient cards to match your formulas.
-4. Set your store menus: main menu + footer menu under *Navigation*.
-
-> Note: the design recreates a layout *style* for the scalp-care category with fully original
-> copy and imagery. Replace all placeholder text (brand name "Rooted", quotes, claims, stats)
-> with your own brand's verified content before launch.
+> Replace all placeholder copy (brand wordmark, quotes, claims, product names, press names) with your
+> own verified brand content before launch. The preview uses the reference wordmark only for visual
+> comparison against your supplied screenshot.

@@ -1,0 +1,102 @@
+{{ 'lux.css' | asset_url | stylesheet_tag }}
+
+<section class="lx-formulated">
+  <div class="lx-frame" data-reveal="zoom">
+    <div class="lx-frame__media">
+      {%- if section.settings.image -%}
+        {{
+          section.settings.image
+          | image_url: width: 1800
+          | image_tag:
+            loading: 'lazy',
+            widths: '750, 1100, 1400, 1800',
+            sizes: '92vw'
+        }}
+      {%- else -%}
+        <img
+          src="{{ 'formulated-flatlay.jpg' | asset_url }}"
+          alt="Natural skincare ingredients — cream, oils, grains and leaves — arranged on fabric"
+          width="1200"
+          height="900"
+          loading="lazy"
+        >
+      {%- endif -%}
+    </div>
+
+    <div class="lx-frame__overlay">
+      <p class="lx-eyebrow" data-reveal>{{ section.settings.eyebrow }}</p>
+
+      <div class="lx-frame__copy">
+        {%- if section.settings.copy != blank -%}
+          <div class="lx-micro lx-micro--white" data-reveal style="--reveal-delay: 120ms">{{ section.settings.copy }}</div>
+        {%- endif -%}
+      </div>
+
+      <div class="lx-formulated__footer" data-reveal style="--reveal-delay: 200ms">
+        {%- if section.settings.sample_label != blank -%}
+          <a class="lx-formulated__sample" href="{{ section.settings.sample_link | default: '#' }}">
+            <span>{{ section.settings.sample_label }}</span>
+            <svg class="lx-cta__arrow" viewBox="0 0 18 10" fill="none" aria-hidden="true" style="width:14px">
+              <path d="M1 5h15M11 1l4 4-4 4" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        {%- endif -%}
+        {%- render 'lx-circle-cta', label: section.settings.cta_label, url: section.settings.cta_link, small: true -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Lux formulated",
+  "tag": "section",
+  "class": "section-lx-formulated",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Ingredient image"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Formulated with your specific needs in mind"
+    },
+    {
+      "type": "richtext",
+      "id": "copy",
+      "label": "Overlay copy",
+      "default": "<p>Every formula starts with what textured hair and sensitive scalps truly need — nothing heavier. <strong>Each ingredient is selected with a dermatologist, then proven on real curls.</strong></p>"
+    },
+    {
+      "type": "text",
+      "id": "sample_label",
+      "label": "Sample link label",
+      "default": "Try a $2 sample"
+    },
+    {
+      "type": "url",
+      "id": "sample_link",
+      "label": "Sample link"
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Circle CTA label",
+      "default": "Learn<br>More"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "Circle CTA link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Lux formulated"
+    }
+  ]
+}
+{% endschema %}

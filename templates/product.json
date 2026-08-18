@@ -44,7 +44,7 @@
           "settings": {
             "heading": "Ingredients & how to use",
             "icon": "leaf",
-            "content": "<p>Massage into wet hair and scalp for 60–90 seconds, then rinse well. Follow with the conditioner, and finish with the leave-on scalp lotion on towel-dried roots.</p><p>Full ingredient lists are printed on every carton. Our formulas are sulfate-free, and made without drying alcohols or added parabens.</p>",
+            "content": "<p>Massage into wet hair and scalp for 60\u201390 seconds, then rinse well. Follow with the conditioner, and finish with the leave-on scalp lotion on towel-dried roots.</p><p>Full ingredient lists are printed on every carton. Our formulas are sulfate-free, and made without drying alcohols or added parabens.</p>",
             "page": ""
           }
         },
@@ -96,41 +96,6 @@
         "padding_bottom": 12
       }
     },
-    "inside": {
-      "type": "product-inside",
-      "blocks": {
-        "ing1": {
-          "type": "ingredient",
-          "settings": {
-            "asset_name": "ing-coconut.jpg",
-            "name": "Coconut Oil",
-            "text": "Lightweight, fast-absorbing moisture that softens strands and helps skin feel calm and comfortable between wash days."
-          }
-        },
-        "ing2": {
-          "type": "ingredient",
-          "settings": {
-            "asset_name": "ing-aloe.jpg",
-            "name": "Aloe Vera",
-            "text": "A classic soother. Aloe helps cool the feeling of tight, dry scalps and adds slip for easy, low-friction detangling."
-          }
-        },
-        "ing3": {
-          "type": "ingredient",
-          "settings": {
-            "asset_name": "ing-shea.jpg",
-            "name": "Shea Butter",
-            "text": "Rich in fatty acids, shea seals in lasting softness and helps protect fragile ends from everyday wear and breakage."
-          }
-        }
-      },
-      "block_order": ["ing1", "ing2", "ing3"],
-      "settings": {
-        "eyebrow": "What's inside",
-        "heading": "Only what your scalp needs",
-        "text": "Every ingredient earns its place — chosen for comfort, moisture, and a healthy environment for hair to grow."
-      }
-    },
     "disclosures": {
       "type": "disclosures",
       "settings": {
@@ -157,5 +122,9 @@
       }
     }
   },
-  "order": ["main", "inside", "disclosures", "related-products"]
+  "order": [
+    "main",
+    "disclosures",
+    "related-products"
+  ]
 }
