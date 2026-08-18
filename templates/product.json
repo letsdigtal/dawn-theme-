@@ -1,0 +1,161 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "vendor": {
+          "type": "text",
+          "settings": {
+            "text": "{{ product.vendor }}",
+            "text_style": "uppercase"
+          }
+        },
+        "title": {
+          "type": "title"
+        },
+        "price": {
+          "type": "price"
+        },
+        "shipping_callout": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "<div class='pdp-ship'><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M1.5 5.5h12.5v11H1.5z'/><path d='M14 9h4l3 4.5v3H14z'/><circle cx='6' cy='18.5' r='1.8'/><circle cx='17.5' cy='18.5' r='1.8'/></svg><span><strong>Free US shipping on orders over $49.</strong><br>Add a little more to your cart and we'll cover delivery.</span></div>"
+          }
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "picker_type": "button",
+            "swatch_shape": "circle"
+          }
+        },
+        "quantity_selector": {
+          "type": "quantity_selector"
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": true,
+            "show_gift_card_recipient": true
+          }
+        },
+        "ingredients_tab": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Ingredients & how to use",
+            "icon": "leaf",
+            "content": "<p>Massage into wet hair and scalp for 60–90 seconds, then rinse well. Follow with the conditioner, and finish with the leave-on scalp lotion on towel-dried roots.</p><p>Full ingredient lists are printed on every carton. Our formulas are sulfate-free, and made without drying alcohols or added parabens.</p>",
+            "page": ""
+          }
+        },
+        "promise_tab": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Our promise",
+            "icon": "check_mark",
+            "content": "<p>Dermatologist guided. Safe for color-treated, relaxed, and natural hair. Never tested on animals.</p>",
+            "page": ""
+          }
+        },
+        "description": {
+          "type": "description"
+        },
+        "share": {
+          "type": "share",
+          "settings": {
+            "share_label": "Share"
+          }
+        }
+      },
+      "block_order": [
+        "vendor",
+        "title",
+        "price",
+        "shipping_callout",
+        "variant_picker",
+        "quantity_selector",
+        "buy_buttons",
+        "ingredients_tab",
+        "promise_tab",
+        "description",
+        "share"
+      ],
+      "settings": {
+        "enable_sticky_info": true,
+        "color_scheme": "scheme-1",
+        "media_position": "left",
+        "gallery_layout": "thumbnail_slider",
+        "media_size": "large",
+        "constrain_to_viewport": true,
+        "media_fit": "contain",
+        "image_zoom": "lightbox",
+        "mobile_thumbnails": "show",
+        "hide_variants": true,
+        "enable_video_looping": false,
+        "padding_top": 36,
+        "padding_bottom": 12
+      }
+    },
+    "inside": {
+      "type": "product-inside",
+      "blocks": {
+        "ing1": {
+          "type": "ingredient",
+          "settings": {
+            "asset_name": "ing-coconut.jpg",
+            "name": "Coconut Oil",
+            "text": "Lightweight, fast-absorbing moisture that softens strands and helps skin feel calm and comfortable between wash days."
+          }
+        },
+        "ing2": {
+          "type": "ingredient",
+          "settings": {
+            "asset_name": "ing-aloe.jpg",
+            "name": "Aloe Vera",
+            "text": "A classic soother. Aloe helps cool the feeling of tight, dry scalps and adds slip for easy, low-friction detangling."
+          }
+        },
+        "ing3": {
+          "type": "ingredient",
+          "settings": {
+            "asset_name": "ing-shea.jpg",
+            "name": "Shea Butter",
+            "text": "Rich in fatty acids, shea seals in lasting softness and helps protect fragile ends from everyday wear and breakage."
+          }
+        }
+      },
+      "block_order": ["ing1", "ing2", "ing3"],
+      "settings": {
+        "eyebrow": "What's inside",
+        "heading": "Only what your scalp needs",
+        "text": "Every ingredient earns its place — chosen for comfort, moisture, and a healthy environment for hair to grow."
+      }
+    },
+    "disclosures": {
+      "type": "disclosures",
+      "settings": {
+        "padding_top": 36,
+        "padding_bottom": 0
+      }
+    },
+    "related-products": {
+      "type": "related-products",
+      "settings": {
+        "heading": "Complete the routine",
+        "heading_size": "h2",
+        "products_to_show": 4,
+        "columns_desktop": 4,
+        "color_scheme": "scheme-1",
+        "image_ratio": "square",
+        "image_shape": "default",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": false,
+        "columns_mobile": "2",
+        "padding_top": 36,
+        "padding_bottom": 28
+      }
+    }
+  },
+  "order": ["main", "inside", "disclosures", "related-products"]
+}

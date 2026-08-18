@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Moisture-First Shampoo — Rooted</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Assistant:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/brand.css">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: 'Assistant', system-ui, sans-serif; font-size: 1.7rem; color: rgba(35,42,46,.78); background:#fff; }
+  h1,h2,h3,h4 { font-family:'Poppins', sans-serif; }
+  html { font-size: 62.5%; }
+
+  .pv-bar { background: var(--brand-teal); color:#fff; text-align:center; padding:12px 20px; font-size:1.15rem; font-weight:600; letter-spacing:.06em; text-transform:uppercase; }
+  .pv-header { position:sticky; top:0; z-index:40; background:rgba(255,255,255,.92); backdrop-filter: blur(12px); display:flex; align-items:center; justify-content:space-between; padding:16px 48px; box-shadow:0 1px 0 rgba(35,42,46,.06); }
+  .pv-logo { font-family:'Poppins'; font-weight:700; font-size:2.4rem; color:#232A2E; text-decoration:none; letter-spacing:-.01em; }
+  .pv-logo::after { content:'.'; color:var(--brand-teal); }
+  .pv-nav { display:flex; gap:34px; }
+  .pv-nav a { color:#232A2E; text-decoration:none; font-weight:500; font-size:1.5rem; position:relative; transition:color .25s; }
+  .pv-nav a::after { content:''; position:absolute; left:0; bottom:-6px; width:0; height:2px; background:var(--brand-teal); border-radius:2px; transition:width .35s var(--brand-ease); }
+  .pv-nav a:hover { color:var(--brand-teal); }
+  .pv-nav a:hover::after { width:100%; }
+  .pv-icons { display:flex; gap:18px; align-items:center; }
+  .pv-icons svg { width:22px; height:22px; stroke:#232A2E; }
+  .pv-cart-badge { position:relative; }
+  .pv-cart-badge i { position:absolute; top:-7px; right:-9px; background:var(--brand-teal); color:#fff; font-style:normal; font-size:1.05rem; font-weight:700; width:17px; height:17px; border-radius:50%; display:flex; align-items:center; justify-content:center; }
+
+  /* PDP */
+  .pdp { max-width: var(--brand-max); margin: 0 auto; padding: 44px 48px 64px; display:grid; grid-template-columns: 1.15fr 1fr; gap: clamp(40px,5vw,80px); align-items:start; }
+  .pdp-gallery { position:sticky; top:110px; }
+  .pdp-main-img { background:#fff; border-radius:20px; overflow:hidden; box-shadow:var(--brand-shadow-md); aspect-ratio:1/1; display:flex; align-items:center; justify-content:center; }
+  .pdp-main-img img { width:100%; height:100%; object-fit:cover; transition:transform .8s var(--brand-ease); }
+  .pdp-main-img:hover img { transform:scale(1.03); }
+  .pdp-thumbs { display:flex; gap:12px; margin-top:14px; }
+  .pdp-thumbs button { width:84px; height:84px; border-radius:12px; overflow:hidden; border:2px solid transparent; background:#fff; box-shadow:var(--brand-shadow-sm); cursor:pointer; padding:0; transition:all .3s var(--brand-ease); }
+  .pdp-thumbs button.is-active { border-color:var(--brand-teal); }
+  .pdp-thumbs button:hover { transform:translateY(-2px); box-shadow:var(--brand-shadow-md); }
+  .pdp-thumbs img { width:100%; height:100%; object-fit:cover; }
+
+  .pdp-vendor { font-size:1.25rem; font-weight:700; letter-spacing:.22em; text-transform:uppercase; color:var(--brand-teal); margin:0 0 12px; }
+  .pdp-title { color:#232A2E; font-size:clamp(3rem,3.6vw,4.2rem); letter-spacing:-.02em; line-height:1.08; margin:0 0 14px; }
+  .pdp-price { font-size:2.2rem; font-weight:600; color:#232A2E; font-family:'Poppins'; }
+  .pdp-price small { font-size:1.4rem; font-weight:400; color:rgba(35,42,46,.55); font-family:'Assistant'; }
+  .pdp-actions { margin-top:24px; }
+  .pdp-buy { width:100%; background:var(--brand-teal); color:#fff; border:none; border-radius:999px; padding:19px 30px; font-size:1.5rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; cursor:pointer; font-family:'Poppins'; transition:all .35s var(--brand-ease); margin-bottom:12px; }
+  .pdp-buy:hover { background:var(--brand-teal-dark); transform:translateY(-2px); box-shadow:0 16px 32px rgba(15,118,110,.28); }
+  .pdp-shop { width:100%; background:#5A31F4; color:#fff; border:none; border-radius:999px; padding:17px 30px; font-size:1.5rem; font-weight:600; cursor:pointer; font-family:'Poppins'; transition:all .35s var(--brand-ease); }
+  .pdp-shop:hover { transform:translateY(-2px); box-shadow:0 16px 32px rgba(90,49,244,.25); }
+
+  .pdp-acc { border-top:1px solid var(--brand-border); margin-top:26px; }
+  .pdp-acc details { border-bottom:1px solid var(--brand-border); }
+  .pdp-acc summary { list-style:none; display:flex; align-items:center; justify-content:space-between; gap:14px; padding:20px 4px; cursor:pointer; font-family:'Poppins'; font-weight:600; font-size:1.6rem; color:#232A2E; }
+  .pdp-acc summary::-webkit-details-marker { display:none; }
+  .pdp-acc summary .pdp-acc-ic { display:inline-flex; align-items:center; gap:12px; }
+  .pdp-acc summary svg.leafic { width:20px; height:20px; color:var(--brand-teal); }
+  .pdp-acc summary .chev { transition:transform .3s var(--brand-ease); width:14px; height:14px; }
+  .pdp-acc details[open] summary .chev { transform:rotate(180deg); }
+  .pdp-acc .pdp-acc-body { padding:0 4px 22px; font-size:1.5rem; line-height:1.65; }
+
+  .pdp-desc { margin-top:28px; font-size:1.6rem; line-height:1.7; }
+  .pdp-share { margin-top:26px; display:flex; align-items:center; gap:10px; font-size:1.35rem; font-weight:600; color:rgba(35,42,46,.6); }
+
+  @media (max-width: 899px){
+    .pdp { grid-template-columns:1fr; padding:24px 20px 48px; }
+    .pdp-gallery { position:static; }
+    .pv-header { padding:14px 20px; }
+    .pv-nav { display:none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="pv-bar">Free US shipping on orders over $49</div>
+<header class="pv-header">
+  <a class="pv-logo" href="index.html">Rooted</a>
+  <nav class="pv-nav">
+    <a href="index.html">Shop</a>
+    <a href="index.html">Our story</a>
+    <a href="index.html">Science</a>
+    <a href="index.html">Reviews</a>
+  </nav>
+  <div class="pv-icons">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"/></svg>
+    <span class="pv-cart-badge">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16l-1.5 12.5a2 2 0 0 1-2 1.5h-9a2 2 0 0 1-2-1.5L4 7Z"/><path d="M8 10V6a4 4 0 0 1 8 0v4"/></svg>
+      <i>1</i>
+    </span>
+  </div>
+</header>
+
+<main class="pdp">
+  <div class="pdp-gallery">
+    <div class="pdp-main-img"><img id="pdpImg" src="../assets/bottle-shampoo.png" alt="Moisture-First Shampoo"></div>
+    <div class="pdp-thumbs">
+      <button class="is-active" onclick="swap(this,'../assets/bottle-shampoo.png')"><img src="../assets/bottle-shampoo.png" alt=""></button>
+      <button onclick="swap(this,'../assets/ing-coconut.jpg')"><img src="../assets/ing-coconut.jpg" alt=""></button>
+      <button onclick="swap(this,'../assets/ing-aloe.jpg')"><img src="../assets/ing-aloe.jpg" alt=""></button>
+    </div>
+  </div>
+
+  <div class="pdp-info">
+    <p class="pdp-vendor">Rooted</p>
+    <h1 class="pdp-title" data-reveal>Moisture-First Shampoo</h1>
+    <div class="pdp-price" data-reveal style="--reveal-delay:60ms">$19.00 <small>— 8.5 fl. oz. (250 ml)</small></div>
+
+    <div class="pdp-ship" data-reveal style="--reveal-delay:120ms">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 5.5h12.5v11H1.5z"/><path d="M14 9h4l3 4.5v3H14z"/><circle cx="6" cy="18.5" r="1.8"/><circle cx="17.5" cy="18.5" r="1.8"/></svg>
+      <span><strong>Free US shipping on orders over $49.</strong><br>Add a little more to your cart and we'll cover delivery.</span>
+    </div>
+
+    <div class="pdp-actions" data-reveal style="--reveal-delay:180ms">
+      <button class="pdp-buy">Add to cart</button>
+      <button class="pdp-shop">Buy it now</button>
+    </div>
+
+    <div class="pdp-acc" data-reveal style="--reveal-delay:240ms">
+      <details>
+        <summary>
+          <span class="pdp-acc-ic">
+            <svg class="leafic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 4 13c0-4.5 3.5-8.5 9-10 4-1 7-1 7-1s0 3-1 7c-1.5 5.5-5.5 9-8 11Z"/><path d="M4 21c2.5-4.5 6-8 10-10"/></svg>
+            Ingredients &amp; how to use
+          </span>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <div class="pdp-acc-body">
+          <p>Massage into wet hair and scalp for 60–90 seconds, then rinse well. Follow with the conditioner, and finish with the leave-on scalp lotion on towel-dried roots.</p>
+          <p>Full ingredient lists are printed on every carton. Our formulas are sulfate-free, and made without drying alcohols or added parabens.</p>
+        </div>
+      </details>
+      <details>
+        <summary>
+          <span class="pdp-acc-ic">
+            <svg class="leafic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            Our promise
+          </span>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <div class="pdp-acc-body">
+          <p>Dermatologist guided. Safe for color-treated, relaxed, and natural hair. Never tested on animals.</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="pdp-desc" data-reveal style="--reveal-delay:300ms">
+      <p>A sulfate-free wash that lifts away buildup without stripping your hair. The soft lather rinses clean and leaves curls feeling supple, fresh, and ready to absorb moisture — a gentle first step for kinky, curly, and wavy routines.</p>
+    </div>
+
+    <div class="pdp-share">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>
+      Share
+    </div>
+  </div>
+</main>
+
+<!-- WHAT'S INSIDE -->
+<section class="b-inside">
+  <div class="b-page">
+    <div class="b-inside__head">
+      <p class="b-eyebrow" data-reveal>What's inside</p>
+      <h2 class="b-h2" data-reveal style="--reveal-delay:80ms">Only what your scalp needs</h2>
+      <p class="b-lede" data-reveal style="--reveal-delay:160ms">Every ingredient earns its place — chosen for comfort, moisture, and a healthy environment for hair to grow.</p>
+    </div>
+    <div class="b-inside__grid">
+      <article class="b-ing" data-reveal>
+        <div class="b-ing__media"><img src="../assets/ing-coconut.jpg" alt="Coconut Oil"></div>
+        <div class="b-ing__body">
+          <h3 class="b-ing__name">Coconut Oil</h3>
+          <p class="b-ing__text">Lightweight, fast-absorbing moisture that softens strands and helps skin feel calm and comfortable between wash days.</p>
+        </div>
+      </article>
+      <article class="b-ing" data-reveal style="--reveal-delay:90ms">
+        <div class="b-ing__media"><img src="../assets/ing-aloe.jpg" alt="Aloe Vera"></div>
+        <div class="b-ing__body">
+          <h3 class="b-ing__name">Aloe Vera</h3>
+          <p class="b-ing__text">A classic soother. Aloe helps cool the feeling of tight, dry scalps and adds slip for easy, low-friction detangling.</p>
+        </div>
+      </article>
+      <article class="b-ing" data-reveal style="--reveal-delay:180ms">
+        <div class="b-ing__media"><img src="../assets/ing-shea.jpg" alt="Shea Butter"></div>
+        <div class="b-ing__body">
+          <h3 class="b-ing__name">Shea Butter</h3>
+          <p class="b-ing__text">Rich in fatty acids, shea seals in lasting softness and helps protect fragile ends from everyday wear and breakage.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<footer class="pv-footer" style="background:#243B38;color:rgba(255,255,255,.75);padding:56px 48px 36px;">
+  <div style="max-width:var(--brand-max);margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;">
+    <div style="font-family:'Poppins';font-weight:700;font-size:2.2rem;color:#fff;">Rooted<span style="color:var(--brand-teal)">.</span></div>
+    <span style="font-size:1.3rem;color:rgba(255,255,255,.45)">© 2026 Rooted (preview)</span>
+  </div>
+</footer>
+
+<script src="../assets/scroll-reveal.js"></script>
+<script>
+  function swap(btn, src) {
+    document.getElementById('pdpImg').src = src;
+    document.querySelectorAll('.pdp-thumbs button').forEach(function (b) { b.classList.remove('is-active'); });
+    btn.classList.add('is-active');
+  }
+</script>
+</body>
+</html>

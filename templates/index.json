@@ -1,0 +1,170 @@
+{
+  "sections": {
+    "hero": {
+      "type": "home-hero",
+      "settings": {
+        "eyebrow": "Scalp-first hair care",
+        "heading": "Kind to Your Scalp. Loved by Your Curls.",
+        "subheading": "Dermatologist-guided formulas created for kinky, curly, and wavy hair — calming dryness and locking in moisture from root to tip.",
+        "button_label": "Shop the routine",
+        "button_link": "shopify://collections/all",
+        "badge_1": "Sulfate free",
+        "badge_2": "Dermatologist guided",
+        "badge_3": "Made for textured hair",
+        "height": 86,
+        "focal_point": "62% 30%"
+      }
+    },
+    "routine": {
+      "type": "product-routine",
+      "blocks": {
+        "step1": {
+          "type": "step",
+          "settings": {
+            "asset_name": "bottle-shampoo.png",
+            "tag": "Step 1 · Cleanse",
+            "title": "Moisture-First Shampoo",
+            "text": "A sulfate-free wash that lifts away buildup without stripping your hair. The soft lather rinses clean and leaves curls feeling supple, fresh, and ready to absorb moisture.",
+            "button_label": "Shop now",
+            "link": "shopify://collections/all",
+            "meta": "8.5 fl oz · Fresh lemongrass scent"
+          }
+        },
+        "step2": {
+          "type": "step",
+          "settings": {
+            "asset_name": "bottle-conditioner.png",
+            "tag": "Step 2 · Condition",
+            "title": "Silk-Soft Conditioner",
+            "text": "Lightweight oils and oat protein melt through tangles in minutes, adding shine and slip while helping fragile strands resist breakage on wash day and beyond.",
+            "button_label": "Shop now",
+            "link": "shopify://collections/all",
+            "meta": "8.5 fl oz · Detangles in minutes"
+          }
+        },
+        "step3": {
+          "type": "step",
+          "settings": {
+            "asset_name": "bottle-lotion.png",
+            "tag": "Step 3 · Soothe",
+            "title": "Leave-On Scalp Lotion",
+            "text": "A ceramide-rich lotion that settles directly onto the scalp. Smooth it on after washing — or between wash days — for lasting comfort without a greasy feel.",
+            "button_label": "Shop now",
+            "link": "shopify://collections/all",
+            "meta": "4 fl oz · Daily scalp comfort"
+          }
+        }
+      },
+      "block_order": ["step1", "step2", "step3"],
+      "settings": {
+        "eyebrow": "The routine",
+        "heading": "Three steps to a calm, hydrated scalp",
+        "step_prefix": "Step",
+        "autoplay": 0
+      }
+    },
+    "story": {
+      "type": "story-quote",
+      "settings": {
+        "section_heading": "Our story",
+        "heading": "What drives us",
+        "text": "<p>We kept meeting people with curls who had quietly given up — tired of tight, itchy scalps and products that promised everything and delivered little. So we built the routine we couldn't find: gentle, clinically minded care that starts at the scalp, so kinks, coils, and waves can grow without compromise.</p>",
+        "asset_name": "story-lab.jpg",
+        "quote": "Wash day finally feels easy — my scalp is calm for the first time in years.",
+        "quote_author": "— Amara O., verified buyer",
+        "button_label": "Learn more",
+        "button_link": "shopify://pages/our-story",
+        "tint": false
+      }
+    },
+    "science": {
+      "type": "science-split",
+      "settings": {
+        "eyebrow": "The science",
+        "heading": "Formulated around what textured hair actually needs",
+        "text": "<p>Products for curls are often built on heavy additives — the idea that textured hair needs the strongest formula on the shelf. Our panels take the opposite view: healthy, hydrated hair comes from choosing what's right, not what's harshest. <strong>In an independent 12-week consumer study, 9 out of 10 participants said their scalp felt calmer and more comfortable than with their previous routine.</strong></p>",
+        "asset_name": "science-texture.jpg",
+        "stat1_num": "9/10",
+        "stat1_label": "felt a calmer scalp",
+        "stat2_num": "12",
+        "stat2_label": "week independent study",
+        "stat3_num": "0",
+        "stat3_label": "sulfates or drying alcohols",
+        "button_label": "Read the science",
+        "button_link": "shopify://pages/our-story"
+      }
+    },
+    "press": {
+      "type": "press-marquee",
+      "blocks": {
+        "quote1": {
+          "type": "quote",
+          "settings": {
+            "quote": "The leave-on scalp lotion our editors now keep within arm's reach.",
+            "source": "Glow journal",
+            "link_label": "Read the full story",
+            "link": ""
+          }
+        },
+        "quote2": {
+          "type": "quote",
+          "settings": {
+            "quote": "A gentle routine that finally treats the scalp as carefully as the curls.",
+            "source": "Curl report",
+            "link_label": "Read the full story",
+            "link": ""
+          }
+        },
+        "quote3": {
+          "type": "quote",
+          "settings": {
+            "quote": "Proof that clinical care and soft, happy coils can live in the same bottle.",
+            "source": "The texture lab",
+            "link_label": "Read the full story",
+            "link": ""
+          }
+        },
+        "logo1": { "type": "logo", "settings": { "name": "Glow", "serif": true } },
+        "logo2": { "type": "logo", "settings": { "name": "Curl report", "serif": false } },
+        "logo3": { "type": "logo", "settings": { "name": "Beauty daily", "serif": true } },
+        "logo4": { "type": "logo", "settings": { "name": "Texture lab", "serif": false } },
+        "logo5": { "type": "logo", "settings": { "name": "Style week", "serif": true } },
+        "logo6": { "type": "logo", "settings": { "name": "Derma review", "serif": false } }
+      },
+      "block_order": ["quote1", "quote2", "quote3", "logo1", "logo2", "logo3", "logo4", "logo5", "logo6"],
+      "settings": {
+        "eyebrow": "Press",
+        "heading": "In the press"
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "Get scalp-care tips & first dibs",
+            "heading_size": "h1"
+          }
+        },
+        "paragraph": {
+          "type": "paragraph",
+          "settings": {
+            "text": "<p>Join the list for wash-day routines, ingredient deep dives, and subscriber-only offers.</p>"
+          }
+        },
+        "email-form": {
+          "type": "email_form"
+        }
+      },
+      "block_order": ["heading", "paragraph", "email-form"],
+      "settings": {
+        "color_scheme": "scheme-4",
+        "full_width": true,
+        "padding_top": 52,
+        "padding_bottom": 52
+      }
+    }
+  },
+  "order": ["hero", "routine", "story", "science", "press", "newsletter"]
+}

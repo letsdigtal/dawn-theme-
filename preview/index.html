@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rooted — Kind to Your Scalp. Loved by Your Curls.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Assistant:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/brand.css">
+<style>
+  :root { --font-body-scale: 1; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: 'Assistant', system-ui, sans-serif; font-size: 1.7rem; color: rgba(35,42,46,.78); background:#fff; }
+  h1,h2,h3,h4 { font-family:'Poppins', sans-serif; }
+  html { font-size: 62.5%; }
+
+  /* --- preview header --- */
+  .pv-bar { background: var(--brand-teal); color:#fff; text-align:center; padding:12px 20px; font-size:1.15rem; font-weight:600; letter-spacing:.06em; text-transform:uppercase; }
+  .pv-bar a { color:#fff; text-decoration:none; }
+  .pv-header { position:sticky; top:0; z-index:40; background:rgba(255,255,255,.92); backdrop-filter: blur(12px); display:flex; align-items:center; justify-content:space-between; padding:16px 48px; box-shadow:0 1px 0 rgba(35,42,46,.06); }
+  .pv-logo { font-family:'Poppins'; font-weight:700; font-size:2.4rem; color:#232A2E; text-decoration:none; letter-spacing:-.01em; }
+  .pv-logo::after { content:'.'; color:var(--brand-teal); }
+  .pv-nav { display:flex; gap:34px; }
+  .pv-nav a { color:#232A2E; text-decoration:none; font-weight:500; font-size:1.5rem; letter-spacing:.02em; transition:color .25s; position:relative; }
+  .pv-nav a::after { content:''; position:absolute; left:0; bottom:-6px; width:0; height:2px; background:var(--brand-teal); border-radius:2px; transition:width .35s var(--brand-ease); }
+  .pv-nav a:hover { color:var(--brand-teal); }
+  .pv-nav a:hover::after { width:100%; }
+  .pv-icons { display:flex; gap:18px; align-items:center; }
+  .pv-icons svg { width:22px; height:22px; stroke:#232A2E; cursor:pointer; transition:stroke .25s; }
+  .pv-icons svg:hover { stroke:var(--brand-teal); }
+  .pv-cart-badge { position:relative; }
+  .pv-cart-badge i { position:absolute; top:-7px; right:-9px; background:var(--brand-teal); color:#fff; font-style:normal; font-size:1.05rem; font-weight:700; width:17px; height:17px; border-radius:50%; display:flex; align-items:center; justify-content:center; }
+
+  /* --- newsletter band --- */
+  .pv-news { background: var(--brand-teal); color:#fff; text-align:center; padding: clamp(48px,6vw,72px) 24px; }
+  .pv-news h2 { color:#fff; font-size:clamp(2.6rem,3.5vw,4rem); margin:0 0 12px; letter-spacing:-.02em; }
+  .pv-news p { color:rgba(255,255,255,.85); font-size:1.6rem; margin:0 auto 30px; max-width:520px; }
+  .pv-news form { display:flex; gap:12px; max-width:480px; margin:0 auto; }
+  .pv-news input { flex:1; border:none; border-radius:999px; padding:15px 24px; font-size:1.5rem; font-family:'Assistant'; outline:none; }
+  .pv-news button { background:#fff; color:var(--brand-teal); border:none; border-radius:999px; padding:15px 34px; font-size:1.4rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; cursor:pointer; transition:transform .35s var(--brand-ease), box-shadow .35s var(--brand-ease); font-family:'Poppins'; }
+  .pv-news button:hover { transform:translateY(-2px); box-shadow:0 14px 28px rgba(0,0,0,.18); }
+
+  /* --- footer --- */
+  .pv-footer { background:#243B38; color:rgba(255,255,255,.75); padding:64px 48px 40px; }
+  .pv-footer-grid { max-width:var(--brand-max); margin:0 auto; display:grid; grid-template-columns:1.4fr 1fr 1.4fr; gap:56px; }
+  .pv-footer h4 { color:#fff; font-size:1.7rem; margin:0 0 18px; }
+  .pv-footer ul { list-style:none; margin:0; padding:0; }
+  .pv-footer li { margin-bottom:12px; }
+  .pv-footer a { color:rgba(255,255,255,.75); text-decoration:none; font-size:1.5rem; transition:color .25s; }
+  .pv-footer a:hover { color:#fff; }
+  .pv-footer p { font-size:1.45rem; line-height:1.65; }
+  .pv-footer-base { max-width:var(--brand-max); margin:52px auto 0; padding-top:26px; border-top:1px solid rgba(255,255,255,.12); display:flex; justify-content:space-between; font-size:1.3rem; color:rgba(255,255,255,.45); }
+  .pv-footlogo { font-family:'Poppins'; font-weight:700; font-size:2.2rem; color:#fff; margin-bottom:14px; }
+  .pv-footlogo::after { content:'.'; color:var(--brand-teal); }
+
+  @media (max-width: 820px){
+    .pv-header { padding:14px 20px; }
+    .pv-nav { display:none; }
+    .pv-footer-grid { grid-template-columns:1fr; gap:36px; }
+    .pv-news form { flex-direction:column; }
+  }
+</style>
+</head>
+<body>
+
+<div class="pv-bar"><a href="#">Free US shipping on orders over $49</a></div>
+
+<header class="pv-header">
+  <a class="pv-logo" href="index.html">Rooted</a>
+  <nav class="pv-nav">
+    <a href="#">Shop</a>
+    <a href="#">Our story</a>
+    <a href="#">Science</a>
+    <a href="#">Reviews</a>
+    <a href="product.html">Product page</a>
+  </nav>
+  <div class="pv-icons">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"/></svg>
+    <span class="pv-cart-badge">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16l-1.5 12.5a2 2 0 0 1-2 1.5h-9a2 2 0 0 1-2-1.5L4 7Z"/><path d="M8 10V6a4 4 0 0 1 8 0v4"/></svg>
+      <i>0</i>
+    </span>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="b-hero" style="--hero-height:86vh">
+  <div class="b-hero__media"><img src="../assets/hair-hero.jpg" alt="" style="object-position:62% 30%"></div>
+  <div class="b-hero__scrim"></div>
+  <div class="b-hero__inner b-page">
+    <div class="b-hero__content">
+      <p class="b-eyebrow" data-reveal>Scalp-first hair care</p>
+      <h1 class="b-h1 b-hero__title" data-reveal style="--reveal-delay:80ms">Kind to Your Scalp. Loved by Your Curls.</h1>
+      <p class="b-lede b-hero__sub" data-reveal style="--reveal-delay:160ms">Dermatologist-guided formulas created for kinky, curly, and wavy hair — calming dryness and locking in moisture from root to tip.</p>
+      <div data-reveal style="--reveal-delay:240ms">
+        <a class="b-btn b-btn--solid" href="#">Shop the routine
+          <svg class="b-btn-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M1 8h13M9 3l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+      <div class="b-hero__badges" data-reveal style="--reveal-delay:320ms">
+        <span><svg viewBox="0 0 16 16"><path d="M8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13Zm3.1 5.3-3.6 3.9a.75.75 0 0 1-1.1.02L4.8 8.94a.75.75 0 1 1 1.08-1.04l1.08 1.13 3.07-3.32a.75.75 0 0 1 1.07 1.09Z"/></svg>Sulfate free</span>
+        <span><svg viewBox="0 0 16 16"><path d="M8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13Zm3.1 5.3-3.6 3.9a.75.75 0 0 1-1.1.02L4.8 8.94a.75.75 0 1 1 1.08-1.04l1.08 1.13 3.07-3.32a.75.75 0 0 1 1.07 1.09Z"/></svg>Dermatologist guided</span>
+        <span><svg viewBox="0 0 16 16"><path d="M8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13Zm3.1 5.3-3.6 3.9a.75.75 0 0 1-1.1.02L4.8 8.94a.75.75 0 1 1 1.08-1.04l1.08 1.13 3.07-3.32a.75.75 0 0 1 1.07 1.09Z"/></svg>Made for textured hair</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ROUTINE SLIDER -->
+<section class="b-routine" data-slider id="routine">
+  <div class="b-page">
+    <div class="b-routine__head">
+      <div>
+        <p class="b-eyebrow" data-reveal>The routine</p>
+        <h2 class="b-h2" data-reveal style="--reveal-delay:80ms">Three steps to a calm, hydrated scalp</h2>
+      </div>
+      <div class="b-routine__nav" data-reveal style="--reveal-delay:160ms">
+        <button class="b-routine__arrow" data-slider-prev aria-label="Previous product"><svg viewBox="0 0 24 24" fill="none"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="b-routine__arrow" data-slider-next aria-label="Next product"><svg viewBox="0 0 24 24" fill="none"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    </div>
+    <div class="b-routine__track-wrap" data-reveal>
+      <div class="b-routine__track" data-slider-track>
+        <div class="b-step">
+          <div class="b-step__grid">
+            <div class="b-step__media">
+              <span class="b-step__tag">Step 1 · Cleanse</span>
+              <img src="../assets/bottle-shampoo.png" alt="Moisture-First Shampoo">
+            </div>
+            <div class="b-step__body">
+              <p class="b-step__num">Step 01</p>
+              <h3 class="b-h2 b-step__title">Moisture-First Shampoo</h3>
+              <p class="b-lede b-step__text">A sulfate-free wash that lifts away buildup without stripping your hair. The soft lather rinses clean and leaves curls feeling supple, fresh, and ready to absorb moisture.</p>
+              <a class="b-btn b-btn--solid" href="product.html">Shop now <svg class="b-btn-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M1 8h13M9 3l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+              <p class="b-step__meta">8.5 fl oz · Fresh lemongrass scent</p>
+            </div>
+          </div>
+        </div>
+        <div class="b-step b-step--flip">
+          <div class="b-step__grid">
+            <div class="b-step__media">
+              <span class="b-step__tag">Step 2 · Condition</span>
+              <img src="../assets/bottle-conditioner.png" alt="Silk-Soft Conditioner">
+            </div>
+            <div class="b-step__body">
+              <p class="b-step__num">Step 02</p>
+              <h3 class="b-h2 b-step__title">Silk-Soft Conditioner</h3>
+              <p class="b-lede b-step__text">Lightweight oils and oat protein melt through tangles in minutes, adding shine and slip while helping fragile strands resist breakage on wash day and beyond.</p>
+              <a class="b-btn b-btn--solid" href="#">Shop now <svg class="b-btn-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M1 8h13M9 3l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+              <p class="b-step__meta">8.5 fl oz · Detangles in minutes</p>
+            </div>
+          </div>
+        </div>
+        <div class="b-step">
+          <div class="b-step__grid">
+            <div class="b-step__media">
+              <span class="b-step__tag">Step 3 · Soothe</span>
+              <img src="../assets/bottle-lotion.png" alt="Leave-On Scalp Lotion">
+            </div>
+            <div class="b-step__body">
+              <p class="b-step__num">Step 03</p>
+              <h3 class="b-h2 b-step__title">Leave-On Scalp Lotion</h3>
+              <p class="b-lede b-step__text">A ceramide-rich lotion that settles directly onto the scalp. Smooth it on after washing — or between wash days — for lasting comfort without a greasy feel.</p>
+              <a class="b-btn b-btn--solid" href="#">Shop now <svg class="b-btn-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M1 8h13M9 3l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+              <p class="b-step__meta">4 fl oz · Daily scalp comfort</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="b-routine__dots">
+      <button class="b-routine__dot is-active" data-slider-dot="0" aria-label="Show product 1">1</button>
+      <button class="b-routine__dot" data-slider-dot="1" aria-label="Show product 2">2</button>
+      <button class="b-routine__dot" data-slider-dot="2" aria-label="Show product 3">3</button>
+    </div>
+  </div>
+</section>
+
+<!-- STORY -->
+<section class="b-split">
+  <div class="b-page">
+    <div class="b-split__grid">
+      <div class="b-split__media" data-reveal="left">
+        <img class="b-split__img-frame" src="../assets/story-lab.jpg" alt="Our story" style="aspect-ratio:4/4.6">
+        <figure class="b-quote-card" data-reveal style="--reveal-delay:250ms">
+          <img src="../assets/quote-person.jpg" alt="" width="64" height="64">
+          <div>
+            <blockquote>&ldquo;Wash day finally feels easy — my scalp is calm for the first time in years.&rdquo;</blockquote>
+            <cite>— Amara O., verified buyer</cite>
+          </div>
+        </figure>
+      </div>
+      <div class="b-split__body">
+        <p class="b-eyebrow" data-reveal>Our story</p>
+        <h2 class="b-h2" data-reveal style="--reveal-delay:80ms">What drives us</h2>
+        <p class="b-lede" data-reveal style="--reveal-delay:160ms">We kept meeting people with curls who had quietly given up — tired of tight, itchy scalps and products that promised everything and delivered little. So we built the routine we couldn't find: gentle, clinically minded care that starts at the scalp, so kinks, coils, and waves can grow without compromise.</p>
+        <div data-reveal style="--reveal-delay:240ms">
+          <a class="b-btn b-btn--ghost" href="#">Learn more <svg class="b-btn-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M1 8h13M9 3l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCIENCE -->
+<section class="b-split b-split--aqua b-split--flip">
+  <div class="b-page">
+    <div class="b-split__grid">
+      <div class="b-split__media" data-reveal="right">
+        <img class="b-split__img-frame" src="../assets/science-texture.jpg" alt="The science" style="aspect-ratio:4/4.2">
+      </div>
+      <div class="b-split__body">
+        <p class="b-eyebrow" data-reveal>The science</p>
+        <h2 class="b-h2" data-reveal style="--reveal-delay:80ms">Formulated around what textured hair actually needs</h2>
+        <p class="b-lede" data-reveal style="--reveal-delay:160ms">Products for curls are often built on heavy additives — the idea that textured hair needs the strongest formula on the shelf. Our panels take the opposite view: healthy, hydrated hair comes from choosing what's right, not what's harshest. <strong style="color:#232A2E">In an independent 12-week consumer study, 9 out of 10 participants said their scalp felt calmer and more comfortable than with their previous routine.</strong></p>
+        <div class="b-stats" data-reveal style="--reveal-delay:240ms">
+          <div class="b-stat"><div class="b-stat__num">9/10</div><div class="b-stat__label">felt a calmer scalp</div></div>
+          <div class="b-stat"><div class="b-stat__num">12</div><div class="b-stat__label">week independent study</div></div>
+          <div class="b-stat"><div class="b-stat__num">0</div><div class="b-stat__label">sulfates or drying alcohols</div></div>
+        </div>
+        <div data-reveal style="--reveal-delay:320ms">
+          <a class="b-btn b-btn--solid" href="#">Read the science <svg class="b-btn-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M1 8h13M9 3l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRESS -->
+<section class="b-press">
+  <div class="b-page">
+    <div class="b-press__head">
+      <p class="b-eyebrow" data-reveal style="justify-content:center">Press</p>
+      <h2 class="b-h2" data-reveal style="--reveal-delay:80ms">In the press</h2>
+    </div>
+    <div class="b-press__slider" data-slider data-reveal id="press">
+      <div class="b-press__track-wrap">
+        <div class="b-press__track" data-slider-track>
+          <figure class="b-press__slide">
+            <blockquote class="b-press__quote">The leave-on scalp lotion our editors now keep within arm's reach.</blockquote>
+            <span class="b-press__source">Glow journal</span>
+            <a class="b-press__link" href="#">Read the full story</a>
+          </figure>
+          <figure class="b-press__slide">
+            <blockquote class="b-press__quote">A gentle routine that finally treats the scalp as carefully as the curls.</blockquote>
+            <span class="b-press__source">Curl report</span>
+            <a class="b-press__link" href="#">Read the full story</a>
+          </figure>
+          <figure class="b-press__slide">
+            <blockquote class="b-press__quote">Proof that clinical care and soft, happy coils can live in the same bottle.</blockquote>
+            <span class="b-press__source">The texture lab</span>
+            <a class="b-press__link" href="#">Read the full story</a>
+          </figure>
+        </div>
+      </div>
+      <div class="b-press__arrows">
+        <button class="b-routine__arrow" data-slider-prev aria-label="Previous quote"><svg viewBox="0 0 24 24" fill="none"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="b-routine__arrow" data-slider-next aria-label="Next quote"><svg viewBox="0 0 24 24" fill="none"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    </div>
+  </div>
+  <div class="b-marquee" data-reveal>
+    <div class="b-marquee__row">
+      <span class="b-marquee__logo b-marquee__logo--serif">Glow</span>
+      <span class="b-marquee__logo">Curl report</span>
+      <span class="b-marquee__logo b-marquee__logo--serif">Beauty daily</span>
+      <span class="b-marquee__logo">Texture lab</span>
+      <span class="b-marquee__logo b-marquee__logo--serif">Style week</span>
+      <span class="b-marquee__logo">Derma review</span>
+      <span class="b-marquee__logo b-marquee__logo--serif" aria-hidden="true">Glow</span>
+      <span class="b-marquee__logo" aria-hidden="true">Curl report</span>
+      <span class="b-marquee__logo b-marquee__logo--serif" aria-hidden="true">Beauty daily</span>
+      <span class="b-marquee__logo" aria-hidden="true">Texture lab</span>
+      <span class="b-marquee__logo b-marquee__logo--serif" aria-hidden="true">Style week</span>
+      <span class="b-marquee__logo" aria-hidden="true">Derma review</span>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="pv-news" data-reveal>
+  <h2>Get scalp-care tips &amp; first dibs</h2>
+  <p>Join the list for wash-day routines, ingredient deep dives, and subscriber-only offers.</p>
+  <form onsubmit="event.preventDefault(); this.querySelector('button').textContent='Thanks!';">
+    <input type="email" placeholder="Email address" required aria-label="Email address">
+    <button type="submit">Subscribe</button>
+  </form>
+</section>
+
+<footer class="pv-footer">
+  <div class="pv-footer-grid">
+    <div>
+      <div class="pv-footlogo">Rooted</div>
+      <p>Gentle, clinically minded routines for kinky, curly, and wavy hair — made to calm the scalp and keep moisture where it belongs.</p>
+    </div>
+    <div>
+      <h4>Shop</h4>
+      <ul>
+        <li><a href="#">Shampoo</a></li>
+        <li><a href="#">Conditioner</a></li>
+        <li><a href="#">Scalp lotion</a></li>
+        <li><a href="#">The full routine</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Help</h4>
+      <ul>
+        <li><a href="#">Contact</a></li>
+        <li><a href="#">Shipping &amp; returns</a></li>
+        <li><a href="#">FAQ</a></li>
+        <li><a href="#">Privacy policy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="pv-footer-base">
+    <span>© 2026 Rooted (preview)</span>
+    <span>Visa · Mastercard · Amex · PayPal</span>
+  </div>
+</footer>
+
+<script src="../assets/scroll-reveal.js"></script>
+</body>
+</html>

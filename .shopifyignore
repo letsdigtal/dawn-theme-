@@ -1,0 +1,6 @@
+# Files excluded from `shopify theme push` (kept in Git only)
+/preview/
+/node_modules/
+/.git/
+README.md
+release-notes.md

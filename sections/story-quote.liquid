@@ -1,0 +1,155 @@
+{{ 'brand.css' | asset_url | stylesheet_tag }}
+
+<section class="b-split{% if section.settings.tint %} b-split--cream{% endif %}">
+  <div class="b-page">
+    <div class="b-split__grid">
+      <div class="b-split__media" data-reveal="left">
+        {%- if section.settings.image -%}
+          {{
+            section.settings.image
+            | image_url: width: 1400
+            | image_tag:
+              loading: 'lazy',
+              widths: '550, 750, 1100, 1400',
+              sizes: '(min-width: 990px) 52vw, 90vw',
+              class: 'b-split__img-frame',
+              style: section.settings.image_style
+          }}
+        {%- else -%}
+          <img
+            src="{{ section.settings.asset_name | default: 'story-lab.jpg' | asset_url }}"
+            alt="{{ section.settings.heading | escape }}"
+            width="1400"
+            height="1610"
+            loading="lazy"
+            class="b-split__img-frame"
+          >
+        {%- endif -%}
+
+        {%- if section.settings.quote != blank -%}
+          <figure class="b-quote-card" data-reveal style="--reveal-delay: 250ms">
+            {%- if section.settings.quote_image -%}
+              {{
+                section.settings.quote_image
+                | image_url: width: 160
+                | image_tag: loading: 'lazy', widths: '128, 160'
+              }}
+            {%- else -%}
+              <img
+                src="{{ 'quote-person.jpg' | asset_url }}"
+                alt=""
+                width="128"
+                height="128"
+                loading="lazy"
+              >
+            {%- endif -%}
+            <div>
+              <blockquote>&ldquo;{{ section.settings.quote }}&rdquo;</blockquote>
+              <cite>{{ section.settings.quote_author | default: '— A happy customer' }}</cite>
+            </div>
+          </figure>
+        {%- endif -%}
+      </div>
+
+      <div class="b-split__body">
+        {%- if section.settings.section_heading != blank -%}
+          <p class="b-eyebrow" data-reveal>{{ section.settings.section_heading }}</p>
+        {%- endif -%}
+        {%- if section.settings.heading != blank -%}
+          <h2 class="b-h2" data-reveal style="--reveal-delay: 80ms">{{ section.settings.heading }}</h2>
+        {%- endif -%}
+        {%- if section.settings.text != blank -%}
+          <div class="b-lede" data-reveal style="--reveal-delay: 160ms">{{ section.settings.text }}</div>
+        {%- endif -%}
+        {%- if section.settings.button_label != blank -%}
+          <div data-reveal style="--reveal-delay: 240ms">
+            <a class="b-btn b-btn--ghost" href="{{ section.settings.button_link | default: '/pages/about-us' }}">
+              {{ section.settings.button_label }}
+              <svg class="b-btn-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M1 8h13M9 3l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Story + quote",
+  "tag": "section",
+  "class": "section-story-quote",
+  "settings": [
+    {
+      "type": "text",
+      "id": "section_heading",
+      "label": "Eyebrow",
+      "default": "Our story"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "What drives us"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>We kept meeting people with curls who had quietly given up — tired of tight, itchy scalps and products that promised everything and delivered little. So we built the routine we couldn't find: gentle, clinically minded care that starts at the scalp, so kinks, coils, and waves can grow without compromise.</p>"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "asset_name",
+      "label": "Fallback asset filename",
+      "default": "story-lab.jpg"
+    },
+    {
+      "type": "text",
+      "id": "quote",
+      "label": "Customer quote",
+      "default": "Wash day finally feels easy — my scalp is calm for the first time in years."
+    },
+    {
+      "type": "text",
+      "id": "quote_author",
+      "label": "Quote author",
+      "default": "— Amara O., verified buyer"
+    },
+    {
+      "type": "image_picker",
+      "id": "quote_image",
+      "label": "Quote portrait"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Learn more"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "checkbox",
+      "id": "tint",
+      "label": "Use cream background",
+      "default": false
+    }
+  ],
+  "presets": [
+    {
+      "name": "Story + quote"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,198 @@
+{{ 'brand.css' | asset_url | stylesheet_tag }}
+
+<section
+  class="b-routine"
+  data-slider
+  data-slider-auto="{{ section.settings.autoplay | times: 1000 }}"
+>
+  <div class="b-page">
+    <div class="b-routine__head">
+      <div>
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="b-eyebrow" data-reveal>{{ section.settings.eyebrow }}</p>
+        {%- endif -%}
+        <h2 class="b-h2" data-reveal style="--reveal-delay: 80ms">{{ section.settings.heading }}</h2>
+      </div>
+      <div class="b-routine__nav" data-reveal style="--reveal-delay: 160ms">
+        <button type="button" class="b-routine__arrow" data-slider-prev aria-label="Previous product">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button type="button" class="b-routine__arrow" data-slider-next aria-label="Next product">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="b-routine__track-wrap" data-reveal>
+      <div class="b-routine__track" data-slider-track>
+        {%- for block in section.blocks -%}
+          {%- liquid
+            assign step_image = block.settings.image
+            assign step_link = block.settings.link
+            if block.settings.product != blank
+              assign step_link = block.settings.product.url
+              if step_image == blank and block.settings.product.featured_image
+                assign step_image = block.settings.product.featured_image
+              endif
+            endif
+          -%}
+          <div class="b-step{% if forloop.index == 2 %} b-step--flip{% endif %}" {{ block.shopify_attributes }}>
+            <div class="b-step__grid">
+              <div class="b-step__media">
+                <span class="b-step__tag">{{ block.settings.tag | default: 'Step ' | append: forloop.index }}</span>
+                {%- if step_image -%}
+                  {{
+                    step_image
+                    | image_url: width: 900
+                    | image_tag:
+                      loading: 'lazy',
+                      widths: '375, 550, 750, 900',
+                      sizes: '(min-width: 990px) 44vw, 88vw'
+                  }}
+                {%- elsif block.settings.asset_name != blank -%}
+                  <img
+                    src="{{ block.settings.asset_name | asset_url }}"
+                    alt="{{ block.settings.title | escape }}"
+                    width="900"
+                    height="900"
+                    loading="lazy"
+                  >
+                {%- else -%}
+                  {{ 'product-apparel-1' | placeholder_svg_tag: 'placeholder-svg' }}
+                {%- endif -%}
+              </div>
+              <div class="b-step__body">
+                <p class="b-step__num">{{ section.settings.step_prefix | default: 'Step' }} {{ forloop.index | prepend: '0' }}</p>
+                <h3 class="b-h2 b-step__title">
+                  {%- if block.settings.product != blank and block.settings.title == blank -%}
+                    {{ block.settings.product.title }}
+                  {%- else -%}
+                    {{ block.settings.title }}
+                  {%- endif -%}
+                </h3>
+                <p class="b-lede b-step__text">{{ block.settings.text }}</p>
+                {%- if block.settings.button_label != blank -%}
+                  <a class="b-btn b-btn--solid" href="{{ step_link | default: routes.all_products_collection_url }}">
+                    {{ block.settings.button_label }}
+                    <svg class="b-btn-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path d="M1 8h13M9 3l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </a>
+                {%- endif -%}
+                {%- if block.settings.meta != blank -%}
+                  <p class="b-step__meta">{{ block.settings.meta }}</p>
+                {%- endif -%}
+              </div>
+            </div>
+          </div>
+        {%- endfor -%}
+      </div>
+    </div>
+
+    <div class="b-routine__dots" role="tablist" aria-label="Products">
+      {%- for block in section.blocks -%}
+        <button
+          type="button"
+          class="b-routine__dot{% if forloop.first %} is-active{% endif %}"
+          data-slider-dot="{{ forloop.index0 }}"
+          aria-label="Show product {{ forloop.index }}"
+        >
+          {{ forloop.index }}
+        </button>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product routine slider",
+  "tag": "section",
+  "class": "section-product-routine",
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "The routine"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Three steps to a calm, hydrated scalp"
+    },
+    {
+      "type": "text",
+      "id": "step_prefix",
+      "label": "Step prefix",
+      "default": "Step"
+    },
+    {
+      "type": "range",
+      "id": "autoplay",
+      "label": "Auto-rotate every (seconds)",
+      "info": "Set to 0 to disable",
+      "min": 0,
+      "max": 10,
+      "step": 1,
+      "default": 0
+    }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Product step",
+      "settings": [
+        { "type": "product", "id": "product", "label": "Product (optional)" },
+        { "type": "image_picker", "id": "image", "label": "Image override" },
+        { "type": "text", "id": "asset_name", "label": "Fallback asset filename", "info": "e.g. bottle-shampoo.png — used when no image is picked" },
+        { "type": "text", "id": "tag", "label": "Corner tag" },
+        { "type": "text", "id": "title", "label": "Heading" },
+        { "type": "textarea", "id": "text", "label": "Description" },
+        { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop now" },
+        { "type": "url", "id": "link", "label": "Button link" },
+        { "type": "text", "id": "meta", "label": "Small meta line" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product routine slider",
+      "blocks": [
+        {
+          "type": "step",
+          "settings": {
+            "asset_name": "bottle-shampoo.png",
+            "tag": "Step 1 · Cleanse",
+            "title": "Moisture-First Shampoo",
+            "text": "A sulfate-free wash that lifts away buildup without stripping your hair. The soft lather rinses clean and leaves curls feeling supple, fresh, and ready to absorb moisture.",
+            "meta": "8.5 fl oz · Fresh lemongrass scent"
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "asset_name": "bottle-conditioner.png",
+            "tag": "Step 2 · Condition",
+            "title": "Silk-Soft Conditioner",
+            "text": "Lightweight oils and oat protein melt through tangles in minutes, adding shine and slip while helping fragile strands resist breakage on wash day and beyond.",
+            "meta": "8.5 fl oz · Detangles in minutes"
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "asset_name": "bottle-lotion.png",
+            "tag": "Step 3 · Soothe",
+            "title": "Leave-On Scalp Lotion",
+            "text": "A ceramide-rich lotion that settles directly onto the scalp. Smooth it on after washing — or between wash days — for lasting comfort without a greasy feel.",
+            "meta": "4 fl oz · Daily scalp comfort"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

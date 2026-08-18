@@ -1,0 +1,115 @@
+{{ 'brand.css' | asset_url | stylesheet_tag }}
+
+<section class="b-inside">
+  <div class="b-page">
+    <div class="b-inside__head">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="b-eyebrow" data-reveal>{{ section.settings.eyebrow }}</p>
+      {%- endif -%}
+      <h2 class="b-h2" data-reveal style="--reveal-delay: 80ms">{{ section.settings.heading }}</h2>
+      {%- if section.settings.text != blank -%}
+        <p class="b-lede" data-reveal style="--reveal-delay: 160ms">{{ section.settings.text }}</p>
+      {%- endif -%}
+    </div>
+
+    <div class="b-inside__grid">
+      {%- for block in section.blocks -%}
+        <article class="b-ing" data-reveal style="--reveal-delay: {{ forloop.index0 | times: 90 }}ms" {{ block.shopify_attributes }}>
+          <div class="b-ing__media">
+            {%- if block.settings.image -%}
+              {{
+                block.settings.image
+                | image_url: width: 800
+                | image_tag: loading: 'lazy', widths: '375, 550, 800'
+              }}
+            {%- elsif block.settings.asset_name != blank -%}
+              <img
+                src="{{ block.settings.asset_name | asset_url }}"
+                alt="{{ block.settings.name | escape }}"
+                width="800"
+                height="624"
+                loading="lazy"
+              >
+            {%- endif -%}
+          </div>
+          <div class="b-ing__body">
+            <h3 class="b-ing__name">{{ block.settings.name }}</h3>
+            <p class="b-ing__text">{{ block.settings.text }}</p>
+          </div>
+        </article>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "What's inside",
+  "tag": "section",
+  "class": "section-product-inside",
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "What's inside"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Only what your scalp needs"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Every ingredient earns its place — chosen for comfort, moisture, and a healthy environment for hair to grow."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "ingredient",
+      "name": "Ingredient",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "asset_name", "label": "Fallback asset filename" },
+        { "type": "text", "id": "name", "label": "Name" },
+        { "type": "textarea", "id": "text", "label": "Description" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "What's inside",
+      "blocks": [
+        {
+          "type": "ingredient",
+          "settings": {
+            "asset_name": "ing-coconut.jpg",
+            "name": "Coconut Oil",
+            "text": "Lightweight, fast-absorbing moisture that softens strands and helps skin feel calm and comfortable between wash days."
+          }
+        },
+        {
+          "type": "ingredient",
+          "settings": {
+            "asset_name": "ing-aloe.jpg",
+            "name": "Aloe Vera",
+            "text": "A classic soother. Aloe helps cool the feeling of tight, dry scalps and adds slip for easy, low-friction detangling."
+          }
+        },
+        {
+          "type": "ingredient",
+          "settings": {
+            "asset_name": "ing-shea.jpg",
+            "name": "Shea Butter",
+            "text": "Rich in fatty acids, shea seals in lasting softness and helps protect fragile ends from everyday wear and breakage."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
